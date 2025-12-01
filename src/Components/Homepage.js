@@ -11,7 +11,7 @@ const Homepage = ({ user, properties, onLoginClick }) => {
   useEffect(() => {
     const latestProperties = [...properties]
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-      .slice(0, 10);
+      .slice(0, 12);
     setFeaturedProperties(latestProperties);
   }, [properties]);
 
@@ -304,7 +304,7 @@ React.useEffect(() => {
       transition: 'all 0.45s cubic-bezier(0.4, 0, 0.2, 1)',
       boxShadow: '0 15px 35px rgba(0,0,0,0.08)',
       textAlign: 'center',
-      padding: '3rem 2rem',
+      padding: '0.5rem',
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
@@ -370,7 +370,7 @@ React.useEffect(() => {
     // Responsive grid
     featuredPropertiesGrid: {
       display: 'grid',
-      gridTemplateColumns: 'repeat(2, 1fr)',
+      gridTemplateColumns: 'repeat(3, 1fr)',
       gap: '2.5rem',
       paddingLeft: '50px',
       paddingRight: '50px'
@@ -455,8 +455,10 @@ React.useEffect(() => {
     
     featuredTags: {
       display: 'flex',
-      marginBottom: '1.5rem',
-      flexWrap: 'wrap'
+      justifyContent: 'flex-start',
+      gap: '0.5rem',
+      flexWrap: 'wrap',
+      marginBottom: '1.5rem'
     },
     
     tag: {
@@ -489,14 +491,32 @@ React.useEffect(() => {
       overflow: 'hidden'
     },
     
-    propertyMeta: {
-      display: 'flex',
-      flexWrap: 'wrap',
+    featuredPropertiesGrid: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
       gap: '1rem',
-      padding: '1rem',
-      backgroundColor: '#F7FAFC',
-      borderRadius: '15px',
-      marginBottom: '1.5rem'
+      
+      // For large screens: 3 columns
+      '@media (min-width: 1200px)': {
+        gridTemplateColumns: 'repeat(3, 1fr)',
+        paddingLeft: '50px',
+        paddingRight: '50px',
+      },
+      
+      // For medium screens: 2 columns
+      '@media (min-width: 768px) and (max-width: 1199px)': {
+        gridTemplateColumns: 'repeat(2, 1fr)',
+        paddingLeft: '50px',
+        paddingRight: '50px',
+      },
+      
+      // For small screens: 1 column
+      '@media (max-width: 767px)': {
+        gridTemplateColumns: '1fr',
+        paddingLeft: '0px',
+        paddingRight: '0px',
+        gap: '0rem'
+      }
     },
     
     metaItem: {
@@ -879,7 +899,6 @@ footerBottom: {
               Find rental properties, properties for sale, and special projects
             </p>
           </div>
-          
           <div style={styles.typesGrid}>
             {/* Rent Properties */}
             <div 
@@ -888,7 +907,24 @@ footerBottom: {
             >
               <div style={styles.typeIcon}>🏢</div>
               <h3 style={getStyle(styles.typeName)}>Rental Properties</h3>
-              <p style={styles.typeDescription}>
+              <p style={{
+  ...styles.typeDescription,
+  background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.2) 100%)',
+  border: 'none',
+  borderRadius: '10px',
+  padding: '12px 18px',
+  marginTop: '15px',
+  cursor: 'pointer',
+  fontWeight: '500',
+  transition: 'all 0.3s ease',
+  backdropFilter: 'blur(10px)',
+  border: '1px solid rgba(255, 255, 255, 0.1)',
+  ':hover': {
+    background: 'linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.3) 100%)',
+    transform: 'translateY(-2px)',
+    boxShadow: '0 10px 25px rgba(0, 0, 0, 0.1)'
+  }
+}}>
                 Find your perfect rental home with our extensive collection of apartments and houses
               </p>
             </div>
@@ -900,7 +936,24 @@ footerBottom: {
             >
               <div style={styles.typeIcon}>🏠</div>
               <h3 style={getStyle(styles.typeName)}>Properties for Sale</h3>
-              <p style={styles.typeDescription}>
+              <p style={{
+  ...styles.typeDescription,
+  background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.2) 100%)',
+  border: 'none',
+  borderRadius: '10px',
+  padding: '12px 18px',
+  marginTop: '15px',
+  cursor: 'pointer',
+  fontWeight: '500',
+  transition: 'all 0.3s ease',
+  backdropFilter: 'blur(10px)',
+  border: '1px solid rgba(255, 255, 255, 0.1)',
+  ':hover': {
+    background: 'linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.3) 100%)',
+    transform: 'translateY(-2px)',
+    boxShadow: '0 10px 25px rgba(0, 0, 0, 0.1)'
+  }
+}}>
                 Discover dream homes and investment properties available for purchase
               </p>
             </div>
@@ -912,7 +965,24 @@ footerBottom: {
             >
               <div style={styles.typeIcon}>🚀</div>
               <h3 style={getStyle(styles.typeName)}>New Launch Projects</h3>
-              <p style={styles.typeDescription}>
+              <p style={{
+  ...styles.typeDescription,
+  background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.2) 100%)',
+  border: 'none',
+  borderRadius: '10px',
+  padding: '12px 18px',
+  marginTop: '15px',
+  cursor: 'pointer',
+  fontWeight: '500',
+  transition: 'all 0.3s ease',
+  backdropFilter: 'blur(10px)',
+  border: '1px solid rgba(255, 255, 255, 0.1)',
+  ':hover': {
+    background: 'linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.3) 100%)',
+    transform: 'translateY(-2px)',
+    boxShadow: '0 10px 25px rgba(0, 0, 0, 0.1)'
+  }
+}}>
                 Be the first to explore exciting new development projects and pre-construction opportunities
               </p>
             </div>
@@ -946,21 +1016,23 @@ footerBottom: {
                   <div style={styles.propertyBadge}>{property.category}</div>
                 </div>
                 <div style={styles.featuredContent}>
-                  <div style={styles.propertyHeader}>
-                    <h3 style={styles.featuredTitle}>{property.title}</h3>
-                    <div style={styles.featuredPrice}>₹{Number(property.price).toLocaleString()}</div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap' }}>
+                    <div>
+                      <div style={styles.propertyHeader}>
+                        <h3 style={styles.featuredTitle}>{property.title}</h3>
+                        <div style={styles.featuredPrice}>₹{Number(property.price).toLocaleString()}</div>
+                      </div>
+                      <p style={styles.featuredLocation}>
+                        <span style={styles.locationIcon}>📍</span> 
+                        {property.location}
+                      </p>
+                    </div>
+                    <div style={styles.featuredTags}>
+                      <span style={{...styles.tag, ...styles.typeTag}}>{property.type}</span>
+                      <span style={{...styles.tag, ...styles.statusTag}}>{property.status || 'Available'}</span>
+                    </div>
                   </div>
-                  <p style={styles.featuredLocation}>
-                    <span style={styles.locationIcon}>📍</span> 
-                    {property.location}
-                  </p>
-                  <div style={styles.featuredTags}>
-                    <span style={{...styles.tag, ...styles.typeTag}}>{property.type}</span>
-                    <span style={{...styles.tag, ...styles.statusTag}}>{property.status || 'Available'}</span>
-                  </div>
-                  <p style={styles.featuredDescription}>
-                    {property.description?.substring(0, 120)}...
-                  </p>
+ 
                   <div style={styles.propertyMeta}>
                     <div style={styles.metaItem}>
                       <span style={styles.metaLabel}>Posted by</span>

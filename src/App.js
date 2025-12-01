@@ -53,68 +53,77 @@ function App() {
     loadProperties();
   };
 
-  if (loading) {
-    return (
+if (loading) {
+  return (
+    <div
+      style={{
+        height: "100vh",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        background: "#f5f6fa",
+      }}
+    >
       <div
         style={{
-          height: "100vh",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          background: "#f5f6fa",
+          width: "150px",
+          height: "150px",
           position: "relative",
+          margin: "0 auto",
         }}
       >
-        <div
-          style={{
-            width: "150px",
-            height: "150px",
-            position: "relative",
-          }}
-        >
-          {[0, 0.5, 1, 1.5, 2, 2.5].map((delay, i) => (
+        {[0, 1, 2, 3, 4, 5].map((i) => {
+          const angle = (i * 360) / 6; // 6 items evenly spaced
+          return (
             <div
               key={i}
               style={{
                 position: "absolute",
                 top: "50%",
                 left: "50%",
-                transformOrigin: "-50px center",
-                animation: `orbitMove 4s linear infinite`,
-                animationDelay: `${delay}s`,
+                animation: `orbit 3s linear infinite`,
+                animationDelay: `${i * 0.5}s`,
+                transform: `rotate(${angle}deg) translateX(60px) rotate(-${angle}deg)`,
               }}
             >
               <span
                 style={{
-                  display: "inline-block",
-                  transform: "rotate(0deg)",
+                  display: "block",
                   fontSize: "35px",
+                  animation: `spin 3s linear infinite`,
+                  animationDelay: `${i * 0.5}s`,
                 }}
               >
                 🏡
               </span>
             </div>
-          ))}
-          <style>
-            {`
-              @keyframes orbitMove {
-                0% {
-                  transform: rotate(0deg) translateX(0px);
-                }
-                50% {
-                  transform: rotate(180deg) translateX(-60px); /* shift left gradually */
-                }
-                100% {
-                  transform: rotate(360deg) translateX(-60px); /* keep left while rotating */
-                }
+          );
+        })}
+        <style>
+          {`
+            @keyframes orbit {
+              0% {
+                transform: rotate(0deg) translateX(60px) rotate(0deg);
               }
-            `}
-          </style>
-        </div>
+              100% {
+                transform: rotate(360deg) translateX(60px) rotate(-360deg);
+              }
+            }
+            
+            @keyframes spin {
+              0% {
+                transform: rotate(0deg);
+              }
+              100% {
+                transform: rotate(360deg);
+              }
+            }
+          `}
+        </style>
       </div>
-    );
-  }
-  
+    </div>
+  );
+}
   
   
 

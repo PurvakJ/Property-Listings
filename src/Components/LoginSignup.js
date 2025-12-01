@@ -25,7 +25,7 @@ const LoginSignup = ({ onLogin }) => {
         
         if (result.success) {
           onLogin(result.user);
-          window.location.href = '/dashboard';
+          window.location.href = '/';
         } else {
           alert(result.message || 'Invalid credentials');
         }

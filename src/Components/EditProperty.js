@@ -294,23 +294,36 @@ const EditProperty = ({ user, onPropertyUpdated }) => {
             </div>
 
             <div style={{ display: 'flex', gap: '1rem' }}>
-              <button 
-                type="submit" 
-                className="btn btn-primary"
-                disabled={loading}
-                style={{ flex: 1 }}
-              >
-                {loading ? 'Updating Property...' : 'Update Property'}
-              </button>
-              <button 
-                type="button" 
-                className="btn"
-                onClick={() => navigate('/dashboard')}
-                style={{ background: '#95a5a6', color: 'white' }}
-              >
-                Cancel
-              </button>
-            </div>
+  <button 
+    type="submit" 
+    className="btn btn-primary"
+    disabled={loading}
+    style={{ 
+      flex: '1 1 50%', // Each button takes equal 50% width
+      width: '100%',
+      padding: '12px 24px',
+      fontSize: '16px'
+    }}
+  >
+    {loading ? 'Updating Property...' : 'Update Property'}
+  </button>
+  <button 
+    type="button" 
+    className="btn"
+    onClick={() => navigate('/dashboard')}
+    style={{ 
+      flex: '1 1 50%', // Same flex property
+      width: '100%',
+      padding: '12px 24px',
+      fontSize: '16px',
+      background: '#95a5a6', 
+      color: 'white',
+      border: 'none'
+    }}
+  >
+    Cancel
+  </button>
+</div>
           </form>
         </div>
       </div>
