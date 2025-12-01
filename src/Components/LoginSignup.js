@@ -4,16 +4,13 @@ import '../style/auth.css';
 
 const LoginSignup = ({ onLogin }) => {
   const [isLogin, setIsLogin] = useState(true);
-  const [showForgotPassword, setShowForgotPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    password: '',
-    resetEmail: ''
+    password: ''
   });
-  const [resetMessage, setResetMessage] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -39,7 +36,7 @@ const LoginSignup = ({ onLogin }) => {
         if (result.success) {
           alert('Signup successful! Please login.');
           setIsLogin(true);
-          setFormData({ name: '', email: '', phone: '', password: '', resetEmail: '' });
+          setFormData({ name: '', email: '', phone: '', password: '' });
         } else {
           alert(result.message || 'Signup failed');
         }
@@ -52,36 +49,6 @@ const LoginSignup = ({ onLogin }) => {
     }
   };
 
-  const handleForgotPassword = async (e) => {
-    e.preventDefault();
-    if (!formData.resetEmail) {
-      alert('Please enter your email address');
-      return;
-    }
-
-    setLoading(true);
-    try {
-      // You'll need to implement this function in your apiService
-      const result = await apiService.forgotPassword(formData.resetEmail);
-      
-      if (result.success) {
-        setResetMessage('Password reset instructions have been sent to your email.');
-        setTimeout(() => {
-          setShowForgotPassword(false);
-          setResetMessage('');
-          setFormData(prev => ({ ...prev, resetEmail: '' }));
-        }, 3000);
-      } else {
-        setResetMessage(result.message || 'Failed to send reset instructions. Please try again.');
-      }
-    } catch (error) {
-      console.error('Forgot password error:', error);
-      setResetMessage('Something went wrong. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -89,96 +56,6 @@ const LoginSignup = ({ onLogin }) => {
     });
   };
 
-  const toggleAuthMode = () => {
-    setIsLogin(!isLogin);
-    setShowForgotPassword(false);
-    setResetMessage('');
-  };
-
-  const toggleForgotPassword = () => {
-    setShowForgotPassword(!showForgotPassword);
-    setResetMessage('');
-    setFormData(prev => ({ ...prev, resetEmail: formData.email })); // Pre-fill with login email
-  };
-
-  // Forgot Password Form
-  if (showForgotPassword) {
-    return (
-      <div className="auth-container">
-        <div className="auth-box">
-          <div className="auth-header">
-            <div className="auth-header-content">
-              <button 
-                type="button"
-                className="back-button"
-                onClick={toggleForgotPassword}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  fontSize: '1.5rem',
-                  cursor: 'pointer',
-                  color: 'var(--text)',
-                  marginBottom: '1rem',
-                  padding: 0
-                }}
-              >
-                ← Back
-              </button>
-              <h1>Reset Password</h1>
-              <p>Enter your email address and we'll send you instructions to reset your password.</p>
-            </div>
-          </div>
-          
-          <div className="auth-body">
-            <form onSubmit={handleForgotPassword} className="auth-form active">
-              <div className="form-group">
-                <label>Email Address</label>
-                <input
-                  type="email"
-                  name="resetEmail"
-                  className="form-control"
-                  value={formData.resetEmail}
-                  onChange={handleChange}
-                  placeholder="Enter your registered email"
-                  required
-                />
-              </div>
-              
-              {resetMessage && (
-                <div className={`message ${resetMessage.includes('sent') ? 'success' : 'error'}`}>
-                  {resetMessage}
-                </div>
-              )}
-              
-              <button 
-                type="submit" 
-                className="btn btn-primary"
-                disabled={loading}
-              >
-                {loading ? 'Sending...' : 'Send Reset Instructions'}
-              </button>
-            </form>
-            
-            <div className="form-footer">
-              <p>
-                Remember your password?{' '}
-                <button 
-                  type="button" 
-                  className="auth-toggle"
-                  onClick={toggleForgotPassword}
-                  disabled={loading}
-                >
-                  Back to Login
-                </button>
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // Main Login/Signup Form
   return (
     <div className="auth-container">
       <div className="auth-box">
@@ -243,18 +120,6 @@ const LoginSignup = ({ onLogin }) => {
               />
             </div>
             
-            {isLogin && (
-              <div className="forgot-password-link">
-                <button 
-                  type="button"
-                  className="forgot-password-btn"
-                  onClick={toggleForgotPassword}
-                >
-                  Forgot your password?
-                </button>
-              </div>
-            )}
-            
             <button 
               type="submit" 
               className="btn btn-primary"
@@ -269,8 +134,8 @@ const LoginSignup = ({ onLogin }) => {
               {isLogin ? "Don't have an account? " : "Already have an account? "}
               <button 
                 type="button" 
-                className="auth-toggle"
-                onClick={toggleAuthMode}
+                style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', fontWeight: 'var(--font-weight-semibold)' }}
+                onClick={() => setIsLogin(!isLogin)}
                 disabled={loading}
               >
                 {isLogin ? 'Sign up' : 'Login'}
